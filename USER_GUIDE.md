@@ -2,9 +2,17 @@
 
 Windows 10/11 x64。将整个压缩包解压到可写目录，双击 **KSPController.exe**。在底部 **Enter command** 逐行输入，每行按回车。Tab 补全，↑ ↓ 翻历史，`help` 看命令。
 
-## 先用一分钟跑两轮
+## 基本操作流程
 
-不用打开游戏，也不用安装编译器。输入以下三行，等日志出现 **Loaded**。
+![热调参测试流程图](flowchart.png)
+
+![数据管理页面](data_management.png)
+
+## Demo操作示例
+
+跳过Demo相关内容请直接阅读下一节[ 连接 KSP 和回退重试 ]
+
+输入以下三行，日志出现 **Loaded** 时，程序加载完成。
 
 ```text
 demo
@@ -21,14 +29,14 @@ plot height_km
 run
 ```
 
-看到 **REC** 和曲线后，等到日志出现 **completed**。再输入下面两行，等第二轮也结束。
+看到 **REC** 和曲线后，待日志出现 **completed**，输入下面两行，等待第二轮结束。
 
 ```text
 param set duration 5
 retry
 ```
 
-输入 `exp end`，在 **Review trials** 勾选要保留曲线的轮次，点 **Save selection**。取消勾选的曲线会在再次确认后删除。想晚些决定就点 **Later**，用 `exp review` 或重启程序重新打开。**每轮的参数版本、结束原因和指标都会自动保留**。输入 `runs` 核对结果。
+输入 `exp end`，在 **Review trials** 勾选要保留曲线的轮次。点击 **Save selection**，实验数据存入experiment文件夹下的SQLite中。取消勾选的曲线会在再次确认后删除。若稍后再决定，点击 **Later**，用 `exp review` 或重启程序重新打开。**每轮的参数版本、结束原因和指标都会自动保留**。输入 `runs` 核对结果。
 
 ## 连接 KSP 和回退重试
 
