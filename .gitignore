@@ -1,0 +1,50 @@
+# CMake, Ninja, vcpkg and compiler outputs
+/build*/
+/out/
+/cmake-build-*/
+/vcpkg_installed/
+/CMakeUserPresets.json
+/CMakeFiles/
+/CMakeCache.txt
+/Testing/
+/compile_commands.json
+/.ninja*
+*.obj
+*.o
+*.a
+*.exe
+*.dll
+*.pdb
+*.zip
+*.7z
+
+# Local flights, scripts' build cache and machine-specific settings
+experiments/
+presets/
+cache/
+scratch/
+toolchain.txt
+charts.txt
+*.sqlite*
+*.db
+*.csv
+*.log
+*.dmp
+*.bmp
+imgui.ini
+
+# Editor state and credentials
+.vscode/
+.vs/
+.idea/
+.env
+.env.*
+*.key
+*.pem
+Thumbs.db
+.DS_Store
+
+# Internal validation notes and old screenshots
+/P[0-9]*.md
+/preview.png
+/review-v1.1.png

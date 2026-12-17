@@ -1,0 +1,10 @@
+{
+  "name": "kerban-algorithm-testbed",
+  "version-string": "0.1.0.0",
+  "builtin-baseline": "fc480a994707ac103861b3628c9fcd26b1cf8c81",
+  "dependencies": [
+    "krpc",
+    { "name": "imgui", "features": ["win32-binding", "dx11-binding", "docking-experimental"] },
+    "implot", "toml11"
+  ]
+}
