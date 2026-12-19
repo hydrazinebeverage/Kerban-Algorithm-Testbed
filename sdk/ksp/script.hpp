@@ -31,6 +31,7 @@ protected:
     virtual void setup() {}
     virtual void update(double dt)=0;
     virtual void on_stop() {}
+    bool is_demo() const { return req.demo; }
     const State& state() const { return req.state; }
     void param(std::string_view key,double value,double lo=-1e100,double hi=1e100,std::string_view unit={}) {
         if((req.op!=wire::Op::Setup && req.op!=wire::Op::Describe) ||
@@ -90,7 +91,7 @@ public:
         while(ReadFile(pipe,&req,sizeof(req),&n,nullptr) && n==sizeof(req) && req.version==wire::abi) {
             out={};
 #ifdef KSP_DIRECT
-            out.direct=true;
+            out.direct=!req.demo;
 #endif
             try {
                 if(req.op==wire::Op::Describe) declare_parameters();
@@ -110,6 +111,13 @@ public:
                 else on_stop();
             } catch(const std::exception& e) {out.error=true; log(e.what());}
               catch(...) {out.error=true; log("Unhandled script error");}
+            // A script error normally ends the child without a Stop request.
+            // Give a direct controller one chance to relinquish its own autopilot.
+#ifdef KSP_DIRECT
+            if(out.error && !req.demo && (req.op==wire::Op::Setup || req.op==wire::Op::Tick)) {
+                try { on_stop(); } catch(...) { log("Direct cleanup failed"); }
+            }
+#endif
             if(!WriteFile(pipe,&out,sizeof(out),&n,nullptr)||n!=sizeof(out)) break;
             if(req.op==wire::Op::Describe || req.op==wire::Op::Stop || out.error) break;
         }

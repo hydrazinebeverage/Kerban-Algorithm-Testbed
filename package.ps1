@@ -11,9 +11,9 @@ $app = Join-Path $base $Name
 $ucrt = 'D:\msys64\ucrt64'
 if ((Test-Path -LiteralPath $app) -or (Test-Path -LiteralPath "$app.zip")) { throw 'Choose a new -Name to preserve existing releases and experiments.' }
 New-Item -ItemType Directory -Path $app,"$app\scripts","$app\licenses" | Out-Null
-Copy-Item -LiteralPath "$release\KSPController.exe","$release\ksp_controller.exe","$PSScriptRoot\USER_GUIDE.md","$PSScriptRoot\SDK.md" -Destination $app
+Copy-Item -LiteralPath "$release\KSPController.exe","$release\ksp_controller.exe","$PSScriptRoot\USER_GUIDE.md","$PSScriptRoot\SDK.md","$PSScriptRoot\FLIGHT.md","$PSScriptRoot\flowchart.png","$PSScriptRoot\data_management.png" -Destination $app
 Copy-Item -LiteralPath "$PSScriptRoot\sdk" -Destination $app -Recurse
-foreach ($namePart in 'observe','ascent','hold_speed','throttle','sounding') {
+foreach ($namePart in 'observe','ascent','hold_speed','throttle','sounding','hover','orbit') {
     Copy-Item -LiteralPath "$release\scripts\$namePart.exe","$PSScriptRoot\scripts\$namePart.cpp" -Destination "$app\scripts"
 }
 Copy-Item -LiteralPath "$PSScriptRoot\scripts\direct_read.cpp" -Destination "$app\scripts"

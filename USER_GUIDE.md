@@ -1,4 +1,4 @@
-# Kerban-Algorithm-Testbed 0.1.0.0 使用手册
+# Kerban-Algorithm-Testbed 0.1.1.0 使用手册
 
 Windows 10/11 x64。将整个压缩包解压到可写目录，双击 **KSPController.exe**。在底部 **Enter command** 逐行输入，每行按回车。Tab 补全，↑ ↓ 翻历史，`help` 看命令。
 
@@ -10,7 +10,7 @@ Windows 10/11 x64。将整个压缩包解压到可写目录，双击 **KSPContro
 
 ## Demo操作示例
 
-跳过Demo相关内容请直接阅读下一节[ 连接 KSP 和回退重试 ]
+可跳到[连接 KSP 和回退重试](#连接-ksp-和回退重试)，或直接看[定高悬停与自动入轨](FLIGHT.md)。
 
 输入以下三行，日志出现 **Loaded** 时，程序加载完成。
 
@@ -36,7 +36,7 @@ param set duration 5
 retry
 ```
 
-输入 `exp end`，在 **Review trials** 勾选要保留曲线的轮次。点击 **Save selection**，实验数据存入experiment文件夹下的SQLite中。取消勾选的曲线会在再次确认后删除。若稍后再决定，点击 **Later**，用 `exp review` 或重启程序重新打开。**每轮的参数版本、结束原因和指标都会自动保留**。输入 `runs` 核对结果。
+输入 `exp end`，在 **Review trials** 勾选要保留曲线的轮次。点击 **Save selection**，实验数据存入 `experiments` 文件夹下的 SQLite 数据库。取消勾选的曲线会在再次确认后删除。若稍后再决定，点击 **Later**，用 `exp review` 或重启程序重新打开。**每轮的参数版本、结束原因和指标都会自动保留**。输入 `runs` 核对结果。
 
 ## 连接 KSP 和回退重试
 
@@ -62,6 +62,11 @@ load sounding.exe
 | `release` | 停止脚本，保留油门，归零接管的姿态轴 |
 | `cut` | 停止脚本，有连接就将油门归零，即便之前只做观测 |
 | `disconnect` | 中止并断开，不写回控制量。直接调用 kRPC 改过的状态由脚本或玩家处理 |
+
+## 0.1.1.0 飞行脚本
+
+- **悬停**　先在 `demo` 下输入 `run hover.exe`，用 `plot target_height height_above_pad` 对比目标和实际高度。游戏里会升节流阀、释放发射夹并持续悬停，达标后用 `release` 手动接管。
+- **入轨**　在 KSC 新上发射台、尚未分级时输入 `run orbit.exe`，默认只读取分级表。核对分级和载荷保护后再启用发射。见[操作步骤与调参](FLIGHT.md)。
 
 ## 命令速查
 

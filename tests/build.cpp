@@ -15,6 +15,7 @@ int main() {
         r.op=ksp::wire::Op::Stop;script.request(r);
         // Compilation only. The test never contacts a server.
         prepare(root,{"direct_read.cpp"},b);
+        prepare(root,{"hover.cpp","orbit.cpp"},b);
         // Compile exactly what a beginner copies from the guide.
         std::ifstream guide(root.parent_path().parent_path()/"USER_GUIDE.md");
         auto example=root/"scratch"/"guide"/"my_test.cpp";
